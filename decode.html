@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html data-theme="dark" lang="en"><head><meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1,viewport-fit=cover" name="viewport"/>
+<meta content="default-src 'none'; font-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; connect-src 'self' https://node.kallubi-bsv-explorer.de https://api.whatsonchain.com" http-equiv="Content-Security-Policy"/>
+<meta content="2026-11-29-c20" name="kallubi-build"/>
+<meta content="#09090d" name="theme-color"/>
+<meta content="index,follow" name="robots"/>
+<title>Raw transaction decoder | Kallubi BSV Explorer</title>
+<meta content="Decode a raw Bitcoin SV (BSV) transaction in your browser: inputs, outputs, addresses, OP_RETURN data. Decode only, nothing is sent." name="description"/>
+<link href="https://kallubi-bsv-explorer.de/decode" rel="canonical"/>
+<meta property="og:type" content="website"/><meta property="og:site_name" content="Kallubi BSV Explorer"/>
+<meta property="og:title" content="Raw transaction decoder | Kallubi BSV Explorer"/><meta property="og:description" content="Decode a raw Bitcoin SV (BSV) transaction in your browser: inputs, outputs, addresses, OP_RETURN data. Decode only, nothing is sent."/>
+<meta property="og:url" content="https://kallubi-bsv-explorer.de/decode"/>
+<meta property="og:image" content="https://kallubi-bsv-explorer.de/media/kallubi-share-1200x630.png"/><meta property="og:image:width" content="1200"/><meta property="og:image:height" content="630"/>
+<meta property="og:image:alt" content="Kallubi — BSV explorer, wallet and recovery guidance"/>
+<meta name="twitter:card" content="summary_large_image"/><meta name="twitter:title" content="Raw transaction decoder | Kallubi BSV Explorer"/><meta name="twitter:description" content="Decode a raw Bitcoin SV (BSV) transaction in your browser: inputs, outputs, addresses, OP_RETURN data. Decode only, nothing is sent."/>
+<meta name="twitter:image" content="https://kallubi-bsv-explorer.de/media/kallubi-share-1200x630.png"/>
+<link href="/favicon.svg" rel="icon" type="image/svg+xml"/><link href="/favicon-32.png" rel="icon" sizes="32x32" type="image/png"/><link href="/apple-touch-icon.png" rel="apple-touch-icon"/>
+<link href="/manifest.webmanifest" rel="manifest"/>
+<link as="font" crossorigin="anonymous" href="/fonts/Inter-latin-400.woff2" rel="preload" type="font/woff2"/>
+<link as="font" crossorigin="anonymous" href="/fonts/Inter-latin-700.woff2" rel="preload" type="font/woff2"/>
+<link href="/tokens.css?v=c20-design" rel="stylesheet"/><link href="/explorer-c20.css?v=c21" rel="stylesheet"/><link href="/pages.css?v=c20-design" rel="stylesheet"/>
+</head><body data-k-page="tool" data-k-title-en="Raw transaction decoder" data-k-title-de="Roh-Transaktions-Decoder" data-k-desc-en="Decode a raw Bitcoin SV (BSV) transaction in your browser: inputs, outputs, addresses, OP_RETURN data. Decode only, nothing is sent." data-k-desc-de="Rohe Bitcoin-SV-(BSV)-Transaktion im Browser entschlüsseln: Eingänge, Ausgänge, Adressen, OP_RETURN-Daten. Nur lesen, nichts wird gesendet.">
+<main class="kp-main" id="ksMain">
+<p class="ks-kicker"><span data-l="en">Developer tool</span><span data-l="de">Entwickler-Werkzeug</span></p><h1><span data-l="en">Raw transaction decoder</span><span data-l="de">Roh-Transaktions-Decoder</span></h1><p class="kp-lead"><span data-l="en">Paste a raw BSV transaction (hex) and see what is inside. Decoding happens only in your browser – nothing is sent or broadcast.</span><span data-l="de">Füge eine rohe BSV-Transaktion (Hex) ein und sieh, was drin ist. Das Entschlüsseln passiert nur in deinem Browser – nichts wird gesendet oder veröffentlicht.</span></p>
+<div class="kp-card">
+<p><label class="kp-lbl" for="dcHex"><span data-l="en">Raw transaction (hex)</span><span data-l="de">Roh-Transaktion (Hex)</span></label>
+<textarea autocomplete="off" class="kp-area" id="dcHex" placeholder="0100000001…" spellcheck="false"></textarea></p>
+<div class="kp-row"><button class="kp-btn" id="dcGo" type="button"><span data-l="en">Decode</span><span data-l="de">Entschlüsseln</span></button><button class="kp-btn kp-ghost" id="dcClear" type="button"><span data-l="en">Clear</span><span data-l="de">Leeren</span></button><button class="kp-btn kp-ghost" id="dcExample" type="button"><span data-l="en">Example</span><span data-l="de">Beispiel</span></button></div>
+<h3><span data-l="en">Or load by TXID</span><span data-l="de">Oder per TXID laden</span></h3>
+<div class="kp-row"><input autocomplete="off" class="kp-input" id="dcTxid" maxlength="64" placeholder="TXID (64 hex)" spellcheck="false" type="text"/><button class="kp-btn kp-ghost" id="dcLoad" type="button"><span data-l="en">Load</span><span data-l="de">Laden</span></button></div>
+<p class="kp-note"><span data-l="en">Loading asks the Kallubi BSV Node for the public raw transaction (a fallback source is used if the node does not answer).</span><span data-l="de">Laden fragt beim Kallubi BSV Node die öffentliche Roh-Transaktion ab (antwortet der Node nicht, wird eine Ausweichquelle genutzt).</span></p>
+<p class="kp-err kp-hidden" id="dcErr" role="alert"></p></div>
+<div class="kp-hidden" id="dcOut">
+<div class="kp-card"><div class="kp-spread"><h2><span data-l="en">Summary</span><span data-l="de">Übersicht</span></h2><a class="kp-btn kp-ghost kp-sm kp-hidden" id="dcOpen" href="/"><span data-l="en">Open in explorer →</span><span data-l="de">Im Explorer öffnen →</span></a></div><dl class="kp-kv" id="dcSum"></dl></div>
+<div class="kp-card"><h2 id="dcInH"></h2><div id="dcIns"></div></div>
+<div class="kp-card"><h2 id="dcOutH"></h2><div id="dcOuts"></div></div>
+</div>
+<div class="kp-card"><h2><span data-l="en">Safety</span><span data-l="de">Sicherheit</span></h2>
+<p><span data-l="en">This tool only reads. It cannot send or broadcast transactions and it never asks for keys or recovery words. Never paste a private key or seed phrase into any website.</span><span data-l="de">Dieses Werkzeug liest nur. Es kann keine Transaktionen senden oder veröffentlichen und fragt nie nach Schlüsseln oder Wiederherstellungswörtern. Füge nie einen privaten Schlüssel oder eine Seed-Phrase in eine Website ein.</span></p></div>
+</main>
+<script src="/pages.js?v=c20-design"></script><script src="/decode.js?v=c18"></script><script src="/shell.js?v=assoc1313"></script></body></html>

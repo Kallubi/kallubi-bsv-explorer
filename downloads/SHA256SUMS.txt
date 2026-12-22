@@ -1,0 +1,8 @@
+b6ba905b867088b6ed6d40c7c3f32c8cfcbc1a902299c3ddf4a39a4faf084909  ./android/Kallubi-BSV-Wallet-1.0.5-android-arm64.apk
+c1221bd074017d6368c5f1e8c0fe4ba30e86ace0ec8163dce5e833e86e9099af  ./linux/Kallubi-BSV-Wallet-1.0.5-linux-amd64.deb
+6182aaedaa6e221ae28545143b3e74647106ac7a4cfb3b670c377473a7f79d19  ./linux/Kallubi-BSV-Wallet-1.0.5-linux-x64.AppImage
+c22c2ef99e501ab4ec12bdf928aadf9484937102e5d037badb6d6e2329eabfea  ./macos/Kallubi-BSV-Wallet-1.0.5-mac-arm64.zip
+c12ade8c664988a47c2b643293ff64ee76a6fb86840f8dfd667d28abb4b07215  ./macos/Kallubi-BSV-Wallet-1.0.5-mac-x64.zip
+b74dcaf40049e90d02adb09a304d2ae61f8b365313857329578f512d72674e13  ./macos/MACOS-OEFFNEN.txt
+e90b160a2d1858fd4fbdda51f469aa5b75178e161f758dd70e86ce932fe689f3  ./windows/Kallubi-BSV-Wallet-1.0.5-win-x64-portable.exe
+508f06c4700c27c6a54c00c0897fbe79ddc3673de2a0a64876881ab47f9ecb7c  ./windows/Kallubi-BSV-Wallet-1.0.5-win-x64-setup.exe

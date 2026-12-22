@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html data-theme="dark" lang="en"><head><meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1,viewport-fit=cover" name="viewport"/>
+<meta content="default-src 'none'; font-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; connect-src 'self' https://node.kallubi-bsv-explorer.de" http-equiv="Content-Security-Policy"/>
+<meta content="2026-11-29-c20" name="kallubi-build"/>
+<meta content="#09090d" name="theme-color"/>
+<meta content="index,follow" name="robots"/>
+<title>Mempool | Kallubi BSV Explorer</title>
+<meta content="Unconfirmed Bitcoin SV (BSV) transactions live from the Kallubi BSV Node: size, typical fee and the newest transactions." name="description"/>
+<link href="https://kallubi-bsv-explorer.de/mempool" rel="canonical"/>
+<meta property="og:type" content="website"/><meta property="og:site_name" content="Kallubi BSV Explorer"/>
+<meta property="og:title" content="Mempool | Kallubi BSV Explorer"/><meta property="og:description" content="Unconfirmed Bitcoin SV (BSV) transactions live from the Kallubi BSV Node: size, typical fee and the newest transactions."/>
+<meta property="og:url" content="https://kallubi-bsv-explorer.de/mempool"/>
+<meta property="og:image" content="https://kallubi-bsv-explorer.de/media/kallubi-share-1200x630.png"/><meta property="og:image:width" content="1200"/><meta property="og:image:height" content="630"/>
+<meta property="og:image:alt" content="Kallubi — BSV explorer, wallet and recovery guidance"/>
+<meta name="twitter:card" content="summary_large_image"/><meta name="twitter:title" content="Mempool | Kallubi BSV Explorer"/><meta name="twitter:description" content="Unconfirmed Bitcoin SV (BSV) transactions live from the Kallubi BSV Node: size, typical fee and the newest transactions."/>
+<meta name="twitter:image" content="https://kallubi-bsv-explorer.de/media/kallubi-share-1200x630.png"/>
+<link href="/favicon.svg" rel="icon" type="image/svg+xml"/><link href="/favicon-32.png" rel="icon" sizes="32x32" type="image/png"/><link href="/apple-touch-icon.png" rel="apple-touch-icon"/>
+<link href="/manifest.webmanifest" rel="manifest"/>
+<link as="font" crossorigin="anonymous" href="/fonts/Inter-latin-400.woff2" rel="preload" type="font/woff2"/>
+<link as="font" crossorigin="anonymous" href="/fonts/Inter-latin-700.woff2" rel="preload" type="font/woff2"/>
+<link href="/tokens.css?v=c20-design" rel="stylesheet"/><link href="/explorer-c20.css?v=c21" rel="stylesheet"/><link href="/pages.css?v=c20-design" rel="stylesheet"/>
+</head><body data-k-page="tool" data-k-title-en="Mempool" data-k-title-de="Mempool" data-k-desc-en="Unconfirmed Bitcoin SV (BSV) transactions live from the Kallubi BSV Node: size, typical fee and the newest transactions." data-k-desc-de="Unbestätigte Bitcoin-SV-(BSV)-Transaktionen live vom Kallubi BSV Node: Größe, typische Gebühr und die neuesten Transaktionen.">
+<main class="kp-main" id="ksMain">
+<p class="ks-kicker"><span data-l="en">Mempool</span><span data-l="de">Mempool</span></p><h1><span data-l="en">Mempool – unconfirmed transactions</span><span data-l="de">Mempool – unbestätigte Transaktionen</span></h1><p class="kp-lead"><span data-l="en">Transactions that are waiting for the next block, live from the Kallubi BSV Node.</span><span data-l="de">Transaktionen, die auf den nächsten Block warten – live vom Kallubi BSV Node.</span></p>
+<div class="kp-grid"><div class="kp-card kp-tight"><p class="kp-lbl"><span data-l="en">Waiting transactions</span><span data-l="de">Wartende Transaktionen</span></p><div class="kp-val" id="mpTx">–</div></div><div class="kp-card kp-tight"><p class="kp-lbl"><span data-l="en">Mempool size</span><span data-l="de">Mempool-Größe</span></p><div class="kp-val" id="mpBytes">–</div></div><div class="kp-card kp-tight"><p class="kp-lbl"><span data-l="en">Transactions / second</span><span data-l="de">Transaktionen / Sekunde</span></p><div class="kp-val" id="mpTps">–</div><div class="kp-sub" id="mpTpsSub"></div></div><div class="kp-card kp-tight"><p class="kp-lbl"><span data-l="en">Typical fee</span><span data-l="de">Typische Gebühr</span></p><div class="kp-val" id="mpFee">–</div><div class="kp-sub" id="mpFeeSub"></div></div></div>
+<div class="kp-card"><div class="kp-spread"><h2><span data-l="en">Recently seen by the node</span><span data-l="de">Zuletzt vom Node gesehen</span></h2>
+<div class="kp-row"><span class="kp-chip" id="mpState">…</span><button class="kp-btn kp-ghost kp-sm" id="mpPause" type="button"><span data-l="en">Pause</span><span data-l="de">Pause</span></button></div></div>
+<p class="kp-note"><span data-l="en">Newest first. Some may already be in a block – click a TXID to see its current state.</span><span data-l="de">Neueste zuerst. Manche sind evtl. schon in einem Block – klicke eine TXID für den aktuellen Stand.</span></p>
+<p><label class="kp-lbl" for="mpFilter"><span data-l="en">Filter by TXID</span><span data-l="de">Nach TXID filtern</span></label><input autocomplete="off" class="kp-input" id="mpFilter" inputmode="latin" maxlength="64" placeholder="TXID …" spellcheck="false" type="search"/></p>
+<div class="kp-table-wrap"><table class="kp-table"><thead><tr><th>#</th><th>TXID</th></tr></thead><tbody id="mpIds"></tbody></table></div>
+<p class="kp-note" id="mpCount"></p></div>
+<div class="kp-card"><h2><span data-l="en">Sample with size and fee</span><span data-l="de">Stichprobe mit Größe und Gebühr</span></h2>
+<div class="kp-table-wrap"><table class="kp-table"><thead><tr><th>TXID</th><th class="kp-r"><span data-l="en">Size</span><span data-l="de">Größe</span></th><th class="kp-r"><span data-l="en">Fee</span><span data-l="de">Gebühr</span></th><th class="kp-r">sat/B</th></tr></thead><tbody id="mpSample"></tbody></table></div></div>
+<div class="kp-card"><h2><span data-l="en">Largest recent payments</span><span data-l="de">Größte aktuelle Zahlungen</span></h2>
+<div class="kp-table-wrap"><table class="kp-table"><thead><tr><th>TXID</th><th class="kp-r"><span data-l="en">Value</span><span data-l="de">Wert</span></th><th class="kp-r kp-hide-sm"><span data-l="en">Outputs</span><span data-l="de">Ausgänge</span></th></tr></thead><tbody id="mpTop"></tbody></table></div>
+<p class="kp-note" id="mpTopNote"></p></div>
+<p class="kp-row"><a class="kp-btn kp-ghost kp-sm" data-k-href="/fees" href="/fees"><span data-l="en">Fee overview →</span><span data-l="de">Gebühren-Übersicht →</span></a><a class="kp-btn kp-ghost kp-sm" data-k-href="/live" href="/live"><span data-l="en">Live network activity →</span><span data-l="de">Live-Netzwerk →</span></a></p>
+</main>
+<script src="/pages.js?v=c20-design"></script><script src="/mempool.js?v=c18"></script><script src="/shell.js?v=assoc1313"></script></body></html>

@@ -1,0 +1,22 @@
+Kallubi BSV Explorer - third-party data and licences (as of 2026-11-17, stage c17s3)
+
+1. Natural Earth (world map on the Live-Wall: /live-geo.js)
+   1:50m land and admin-0 countries, https://www.naturalearthdata.com
+   Licence: public domain ("No permission is needed to use Natural Earth. Crediting the authors is unnecessary.")
+   https://www.naturalearthdata.com/about/terms-of-use/  - credited anyway: "Made with Natural Earth."
+   Processing: rasterised to a land grid (Web Mercator) and one label point per country by tools/geo-build/build_geo.py.
+
+2. DB-IP "IP to Country Lite" (peer countries on the Live-Wall; the file stays on the node, it is NOT part of the website)
+   https://db-ip.com/db/download/ip-to-country-lite
+   Licence: Creative Commons Attribution 4.0 International (CC BY 4.0), https://creativecommons.org/licenses/by/4.0/
+   Required attribution (done on /live and in Legal): link "IP Geolocation by DB-IP" to https://db-ip.com
+   Changes: lookup results reduced to ISO 3166-1 alpha-2 country codes and aggregated per country.
+
+3. Inter typeface (/fonts/*.woff2) - SIL Open Font License 1.1, see /fonts/OFL.txt
+
+4. Sounds: synthesised at runtime with the Web Audio API; no audio files, no third-party sound assets.
+
+Not used (deliberately):
+ - MaxMind GeoLite2: needs an account and an EULA (attribution, no redistribution, obligation to update/delete old copies);
+   DB-IP Lite (CC BY 4.0) has simpler terms for this use.
+ - three.js / WebGL: removed in stage 3 (no 3D scene any more; the map tilt is a CSS transform).

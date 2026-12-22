@@ -1,0 +1,5 @@
+# Kallubi BSV Explorer
+User-agent: *
+Allow: /
+Disallow: /api/
+Sitemap: https://kallubi-bsv-explorer.de/sitemap.xml

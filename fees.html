@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html data-theme="dark" lang="en"><head><meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1,viewport-fit=cover" name="viewport"/>
+<meta content="default-src 'none'; font-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; connect-src 'self' https://node.kallubi-bsv-explorer.de" http-equiv="Content-Security-Policy"/>
+<meta content="2026-11-29-c20" name="kallubi-build"/>
+<meta content="#09090d" name="theme-color"/>
+<meta content="index,follow" name="robots"/>
+<title>Fee overview | Kallubi BSV Explorer</title>
+<meta content="Current Bitcoin SV (BSV) transaction fees, measured live on the Kallubi BSV Node, with a simple fee estimator." name="description"/>
+<link href="https://kallubi-bsv-explorer.de/fees" rel="canonical"/>
+<meta property="og:type" content="website"/><meta property="og:site_name" content="Kallubi BSV Explorer"/>
+<meta property="og:title" content="Fee overview | Kallubi BSV Explorer"/><meta property="og:description" content="Current Bitcoin SV (BSV) transaction fees, measured live on the Kallubi BSV Node, with a simple fee estimator."/>
+<meta property="og:url" content="https://kallubi-bsv-explorer.de/fees"/>
+<meta property="og:image" content="https://kallubi-bsv-explorer.de/media/kallubi-share-1200x630.png"/><meta property="og:image:width" content="1200"/><meta property="og:image:height" content="630"/>
+<meta property="og:image:alt" content="Kallubi — BSV explorer, wallet and recovery guidance"/>
+<meta name="twitter:card" content="summary_large_image"/><meta name="twitter:title" content="Fee overview | Kallubi BSV Explorer"/><meta name="twitter:description" content="Current Bitcoin SV (BSV) transaction fees, measured live on the Kallubi BSV Node, with a simple fee estimator."/>
+<meta name="twitter:image" content="https://kallubi-bsv-explorer.de/media/kallubi-share-1200x630.png"/>
+<link href="/favicon.svg" rel="icon" type="image/svg+xml"/><link href="/favicon-32.png" rel="icon" sizes="32x32" type="image/png"/><link href="/apple-touch-icon.png" rel="apple-touch-icon"/>
+<link href="/manifest.webmanifest" rel="manifest"/>
+<link as="font" crossorigin="anonymous" href="/fonts/Inter-latin-400.woff2" rel="preload" type="font/woff2"/>
+<link as="font" crossorigin="anonymous" href="/fonts/Inter-latin-700.woff2" rel="preload" type="font/woff2"/>
+<link href="/tokens.css?v=c20-design" rel="stylesheet"/><link href="/explorer-c20.css?v=c21" rel="stylesheet"/><link href="/pages.css?v=c20-design" rel="stylesheet"/>
+</head><body data-k-page="tool" data-k-title-en="Fee overview" data-k-title-de="Gebühren-Übersicht" data-k-desc-en="Current Bitcoin SV (BSV) transaction fees, measured live on the Kallubi BSV Node, with a simple fee estimator." data-k-desc-de="Aktuelle Bitcoin-SV-(BSV)-Transaktionsgebühren, live gemessen am Kallubi BSV Node, mit einfachem Gebühren-Rechner.">
+<main class="kp-main" id="ksMain">
+<p class="ks-kicker"><span data-l="en">Fees</span><span data-l="de">Gebühren</span></p><h1><span data-l="en">BSV fee overview</span><span data-l="de">BSV-Gebühren-Übersicht</span></h1><p class="kp-lead"><span data-l="en">What does a transaction cost right now? Measured live on the Kallubi BSV Node from recent transactions.</span><span data-l="de">Was kostet eine Transaktion gerade? Live gemessen am Kallubi BSV Node aus aktuellen Transaktionen.</span></p>
+<div class="kp-grid"><div class="kp-card kp-tight"><p class="kp-lbl"><span data-l="en">Typical rate</span><span data-l="de">Typischer Satz</span></p><div class="kp-val" id="feMed">–</div><div class="kp-sub" id="feMedSub"></div></div><div class="kp-card kp-tight"><p class="kp-lbl"><span data-l="en">Range</span><span data-l="de">Spanne</span></p><div class="kp-val" id="feRange">–</div><div class="kp-sub" id="feRangeSub"></div></div><div class="kp-card kp-tight"><p class="kp-lbl"><span data-l="en">Typical fee per transaction</span><span data-l="de">Typische Gebühr je Transaktion</span></p><div class="kp-val" id="feTx">–</div><div class="kp-sub" id="feTxSub"></div></div><div class="kp-card kp-tight"><p class="kp-lbl"><span data-l="en">Node minimum</span><span data-l="de">Node-Minimum</span></p><div class="kp-val" id="feMin">–</div><div class="kp-sub" id="feMinSub"></div></div></div>
+<div class="kp-card"><h2><span data-l="en">Estimate your fee</span><span data-l="de">Gebühr schätzen</span></h2>
+<p class="kp-note"><span data-l="en">A simple payment has 1 input and 2 outputs (receiver + change). Data (OP_RETURN) adds bytes.</span><span data-l="de">Eine einfache Zahlung hat 1 Eingang und 2 Ausgänge (Empfänger + Wechselgeld). Daten (OP_RETURN) kommen als Bytes dazu.</span></p>
+<div class="kp-grid">
+<p><label class="kp-lbl" for="feIn"><span data-l="en">Inputs</span><span data-l="de">Eingänge</span></label><input class="kp-input" id="feIn" inputmode="numeric" max="10000" min="1" type="number" value="1"/></p>
+<p><label class="kp-lbl" for="feOut"><span data-l="en">Outputs</span><span data-l="de">Ausgänge</span></label><input class="kp-input" id="feOut" inputmode="numeric" max="10000" min="1" type="number" value="2"/></p>
+<p><label class="kp-lbl" for="feData"><span data-l="en">Extra data (bytes)</span><span data-l="de">Zusätzliche Daten (Bytes)</span></label><input class="kp-input" id="feData" inputmode="numeric" max="10000000" min="0" type="number" value="0"/></p></div>
+<div class="kp-grid"><div class="kp-card kp-tight"><p class="kp-lbl"><span data-l="en">Estimated size</span><span data-l="de">Geschätzte Größe</span></p><div class="kp-val" id="feEstSize">–</div></div><div class="kp-card kp-tight"><p class="kp-lbl"><span data-l="en">At the typical rate</span><span data-l="de">Zum typischen Satz</span></p><div class="kp-val" id="feEstTyp">–</div><div class="kp-sub" id="feEstTypSub"></div></div><div class="kp-card kp-tight"><p class="kp-lbl"><span data-l="en">At the lowest rate seen</span><span data-l="de">Zum niedrigsten Satz</span></p><div class="kp-val" id="feEstMin">–</div><div class="kp-sub" id="feEstMinSub"></div></div></div>
+<p class="kp-note"><span data-l="en">Estimate for standard P2PKH inputs and outputs (about 148 and 34 bytes). Your wallet sets the real fee.</span><span data-l="de">Schätzung für normale P2PKH-Ein- und -Ausgänge (ca. 148 und 34 Bytes). Die echte Gebühr legt deine Wallet fest.</span></p></div>
+<div class="kp-card"><h2><span data-l="en">How it is measured</span><span data-l="de">So wird gemessen</span></h2>
+<p id="feHow"></p>
+<p class="kp-note"><span data-l="en">1 sat = 0.00000001 BSV. Rates are in satoshis per byte (sat/B).</span><span data-l="de">1 sat = 0,00000001 BSV. Sätze in Satoshi pro Byte (sat/B).</span></p></div>
+<p class="kp-row"><a class="kp-btn kp-ghost kp-sm" data-k-href="/mempool" href="/mempool"><span data-l="en">Mempool →</span><span data-l="de">Mempool →</span></a><a class="kp-btn kp-ghost kp-sm" data-k-href="/decode" href="/decode"><span data-l="en">Check a raw transaction →</span><span data-l="de">Roh-Transaktion prüfen →</span></a></p>
+</main>
+<script src="/pages.js?v=c20-design"></script><script src="/fees.js?v=fix1214b"></script><script src="/shell.js?v=assoc1313"></script></body></html>

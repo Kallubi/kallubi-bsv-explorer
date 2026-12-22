@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://kallubi-bsv-explorer.de/</loc><lastmod>2026-12-14</lastmod><changefreq>daily</changefreq><priority>1.0</priority></url>
+  <url><loc>https://kallubi-bsv-explorer.de/live</loc><lastmod>2026-12-14</lastmod><changefreq>hourly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://kallubi-bsv-explorer.de/mempool</loc><lastmod>2026-12-14</lastmod><changefreq>hourly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://kallubi-bsv-explorer.de/fees</loc><lastmod>2026-12-14</lastmod><changefreq>hourly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://kallubi-bsv-explorer.de/status</loc><lastmod>2026-12-14</lastmod><changefreq>hourly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://kallubi-bsv-explorer.de/decode</loc><lastmod>2026-12-14</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://kallubi-bsv-explorer.de/api-docs</loc><lastmod>2026-12-14</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://kallubi-bsv-explorer.de/recovery</loc><lastmod>2026-12-14</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://kallubi-bsv-explorer.de/?tool=wallet</loc><lastmod>2026-12-14</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://kallubi-bsv-explorer.de/?tool=roadmap</loc><lastmod>2026-12-14</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://kallubi-bsv-explorer.de/?tool=paybutton</loc><lastmod>2026-12-14</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://kallubi-bsv-explorer.de/?page=about</loc><lastmod>2026-12-14</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://kallubi-bsv-explorer.de/datenschutz</loc><lastmod>2026-12-14</lastmod><changefreq>yearly</changefreq><priority>0.3</priority></url>
+  <url><loc>https://kallubi-bsv-explorer.de/rechtliches</loc><lastmod>2026-12-14</lastmod><changefreq>yearly</changefreq><priority>0.3</priority></url>
+</urlset>

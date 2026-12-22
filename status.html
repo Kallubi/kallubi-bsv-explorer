@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html data-theme="dark" lang="en"><head><meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1,viewport-fit=cover" name="viewport"/>
+<meta content="default-src 'none'; font-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; connect-src 'self' https://node.kallubi-bsv-explorer.de" http-equiv="Content-Security-Policy"/>
+<meta content="2026-11-29-c20" name="kallubi-build"/>
+<meta content="#09090d" name="theme-color"/>
+<meta content="index,follow" name="robots"/>
+<title>Status | Kallubi BSV Explorer</title>
+<meta content="Live status of the Kallubi BSV Node and the Kallubi BSV Explorer services." name="description"/>
+<link href="https://kallubi-bsv-explorer.de/status" rel="canonical"/>
+<meta property="og:type" content="website"/><meta property="og:site_name" content="Kallubi BSV Explorer"/>
+<meta property="og:title" content="Status | Kallubi BSV Explorer"/><meta property="og:description" content="Live status of the Kallubi BSV Node and the Kallubi BSV Explorer services."/>
+<meta property="og:url" content="https://kallubi-bsv-explorer.de/status"/>
+<meta property="og:image" content="https://kallubi-bsv-explorer.de/media/kallubi-share-1200x630.png"/><meta property="og:image:width" content="1200"/><meta property="og:image:height" content="630"/>
+<meta property="og:image:alt" content="Kallubi — BSV explorer, wallet and recovery guidance"/>
+<meta name="twitter:card" content="summary_large_image"/><meta name="twitter:title" content="Status | Kallubi BSV Explorer"/><meta name="twitter:description" content="Live status of the Kallubi BSV Node and the Kallubi BSV Explorer services."/>
+<meta name="twitter:image" content="https://kallubi-bsv-explorer.de/media/kallubi-share-1200x630.png"/>
+<link href="/favicon.svg" rel="icon" type="image/svg+xml"/><link href="/favicon-32.png" rel="icon" sizes="32x32" type="image/png"/><link href="/apple-touch-icon.png" rel="apple-touch-icon"/>
+<link href="/manifest.webmanifest" rel="manifest"/>
+<link as="font" crossorigin="anonymous" href="/fonts/Inter-latin-400.woff2" rel="preload" type="font/woff2"/>
+<link as="font" crossorigin="anonymous" href="/fonts/Inter-latin-700.woff2" rel="preload" type="font/woff2"/>
+<link href="/tokens.css?v=c20-design" rel="stylesheet"/><link href="/explorer-c20.css?v=c21" rel="stylesheet"/><link href="/pages.css?v=c20-design" rel="stylesheet"/>
+</head><body data-k-page="tool" data-k-title-en="Status" data-k-title-de="Status" data-k-desc-en="Live status of the Kallubi BSV Node and the Kallubi BSV Explorer services." data-k-desc-de="Live-Status des Kallubi BSV Node und der Dienste des Kallubi BSV Explorers.">
+<main class="kp-main" id="ksMain">
+<p class="ks-kicker"><span data-l="en">Status</span><span data-l="de">Status</span></p><h1><span data-l="en">Kallubi status</span><span data-l="de">Kallubi-Status</span></h1><p class="kp-lead"><span data-l="en">Is everything running? This page checks the Kallubi BSV Node and the explorer services live from your browser. Only public values are shown.</span><span data-l="de">Läuft alles? Diese Seite prüft den Kallubi BSV Node und die Explorer-Dienste live aus deinem Browser. Es werden nur öffentliche Werte gezeigt.</span></p>
+<div class="kp-card"><div class="kp-spread"><h2 id="stOverall">…</h2><span class="kp-chip" id="stChecked">…</span></div>
+<p class="kp-note"><span data-l="en">Checks repeat every 30 seconds while this page is open.</span><span data-l="de">Die Prüfung wiederholt sich alle 30 Sekunden, solange die Seite offen ist.</span></p></div>
+<div class="kp-grid"><div class="kp-card kp-tight"><p class="kp-lbl"><span data-l="en">Block height</span><span data-l="de">Blockhöhe</span></p><div class="kp-val" id="stHeight">–</div><div class="kp-sub" id="stHeightSub"></div></div><div class="kp-card kp-tight"><p class="kp-lbl"><span data-l="en">Sync</span><span data-l="de">Synchronisierung</span></p><div class="kp-val" id="stSync">–</div><div class="kp-sub" id="stSyncSub"></div></div><div class="kp-card kp-tight"><p class="kp-lbl"><span data-l="en">Peers</span><span data-l="de">Peers</span></p><div class="kp-val" id="stPeers">–</div><div class="kp-sub" id="stPeersSub"></div></div><div class="kp-card kp-tight"><p class="kp-lbl"><span data-l="en">Node uptime</span><span data-l="de">Node-Laufzeit</span></p><div class="kp-val" id="stUptime">–</div></div></div>
+<div class="kp-card"><h2><span data-l="en">Services</span><span data-l="de">Dienste</span></h2><ul class="kp-status-list" id="stList"></ul></div>
+<div class="kp-card"><h2><span data-l="en">Good to know</span><span data-l="de">Gut zu wissen</span></h2>
+<p><span data-l="en">Transactions, blocks, mempool, fees and address lookups come from the own Kallubi BSV Node and its address index. If the node does not answer, the explorer switches automatically to a fallback source.</span><span data-l="de">Transaktionen, Blöcke, Mempool, Gebühren und Adress-Abfragen kommen vom eigenen Kallubi BSV Node und seinem Adress-Index. Antwortet der Node nicht, wechselt der Explorer automatisch auf eine Ausweichquelle.</span></p>
+<p class="kp-note"><span data-l="en">If the node does not answer, the explorer automatically uses the public fallback. A red status here does not mean your coins are affected – the blockchain keeps running.</span><span data-l="de">Antwortet der Node nicht, nutzt der Explorer automatisch die öffentliche Ausweichquelle. Ein roter Status bedeutet nicht, dass deine Coins betroffen sind – die Blockchain läuft weiter.</span></p>
+<p class="kp-row"><a class="kp-btn kp-ghost kp-sm" data-k-href="/live" href="/live"><span data-l="en">Live network activity →</span><span data-l="de">Live-Netzwerk →</span></a><a class="kp-btn kp-ghost kp-sm" data-k-href="/api-docs" href="/api-docs"><span data-l="en">API docs →</span><span data-l="de">API-Doku →</span></a></p></div>
+</main>
+<script src="/pages.js?v=c20-design"></script><script src="/status.js?v=fix1214"></script><script src="/shell.js?v=assoc1313"></script></body></html>

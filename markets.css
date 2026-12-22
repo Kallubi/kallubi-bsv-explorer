@@ -1,0 +1,134 @@
+/* Kallubi BSV Explorer · Markets Tab (CoinMarketCap-style)
+   Uses semantic tokens from tokens.css so Dark and Light themes react live. */
+
+.mkt-panel{max-width:1160px;margin:0 auto;padding:8px 0 36px;color:var(--text)}
+.mkt-panel *{box-sizing:border-box}
+
+/* Header bar */
+.mkt-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin:0 0 18px;padding:16px 20px;border-radius:16px;background:var(--card);border:1px solid var(--line)}
+.mkt-head-left{display:flex;flex-direction:column;gap:2px;min-width:0}
+.mkt-title-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.mkt-title{margin:0;font-size:clamp(20px,2.4vw,26px);font-weight:800;letter-spacing:-.02em;color:var(--text)}
+.mkt-rank-pill{display:inline-flex;align-items:center;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:700;background:var(--accent-soft);color:var(--gold);border:1px solid rgba(226,177,92,.35)}
+.mkt-sub{margin:0;font-size:13px;color:var(--muted)}
+.mkt-controls{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.mkt-seg{display:inline-flex;padding:3px;border-radius:10px;background:var(--card2);border:1px solid var(--line)}
+.mkt-seg-btn{border:0;background:transparent;color:var(--muted);font:600 12px/1 Inter,system-ui,sans-serif;padding:6px 11px;border-radius:7px;cursor:pointer;transition:background .15s,color .15s}
+.mkt-seg-btn.active{background:var(--gold);color:var(--btn-text)}
+.mkt-seg-btn:hover:not(.active){color:var(--text)}
+.mkt-refresh{display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:10px;border:1px solid var(--line);background:var(--card2);color:var(--text);font:600 12px/1 Inter,system-ui,sans-serif;cursor:pointer}
+.mkt-refresh:hover{border-color:var(--gold);color:var(--gold)}
+.mkt-refresh:disabled{opacity:.55;cursor:wait}
+.mkt-meta{font-size:12px;color:var(--muted);display:flex;align-items:center;gap:6px}
+.mkt-stale-badge{display:inline-flex;align-items:center;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:700;background:var(--err-bg);color:var(--err)}
+
+/* Hero KPI Grid */
+.mkt-kpis{display:grid;grid-template-columns:1.45fr repeat(4,minmax(0,1fr));gap:12px;margin:0 0 18px}
+.mkt-kpi{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px;display:flex;flex-direction:column;justify-content:space-between;gap:8px;min-width:0}
+.mkt-kpi-hero{border-color:rgba(226,177,92,.45);background:linear-gradient(155deg,rgba(226,177,92,.10),var(--card) 58%)}
+html[data-theme="light"] .mkt-kpi-hero{border-color:rgba(138,99,9,.35);background:linear-gradient(155deg,rgba(138,99,9,.08),var(--card) 60%)}
+.mkt-kpi-lbl{font-size:12px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.mkt-kpi-price{font-size:clamp(26px,3vw,34px);font-weight:800;letter-spacing:-.03em;color:var(--gold);line-height:1.1;white-space:nowrap}
+.mkt-kpi-val{font-size:clamp(18px,2vw,22px);font-weight:800;letter-spacing:-.02em;color:var(--text);line-height:1.15;overflow-wrap:anywhere}
+.mkt-kpi-sub{font-size:12px;color:var(--muted);line-height:1.4;display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center}
+.mkt-pills{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.mkt-pill{display:inline-flex;align-items:center;gap:3px;padding:3px 8px;border-radius:999px;font-size:12px;font-weight:700;white-space:nowrap}
+.mkt-pill.up{background:var(--ok-bg);color:var(--ok)}
+.mkt-pill.dn{background:var(--err-bg);color:var(--err)}
+.mkt-pill.flat{background:var(--card2);color:var(--muted)}
+.mkt-bar{width:100%;height:6px;border-radius:999px;background:var(--card2);border:1px solid var(--line);overflow:hidden}
+.mkt-bar-fill{height:100%;border-radius:999px;background:linear-gradient(90deg,var(--gold3),var(--gold2))}
+
+/* Card wrapper */
+.mkt-card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 20px;margin:0 0 18px}
+.mkt-card-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin:0 0 14px}
+.mkt-card-title{margin:0;font-size:17px;font-weight:800;letter-spacing:-.01em;color:var(--text);display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.mkt-count-chip{font-size:12px;font-weight:600;color:var(--muted);background:var(--card2);border:1px solid var(--line);border-radius:999px;padding:2px 9px}
+.mkt-card-tools{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+
+/* Interactive SVG Chart */
+.mkt-chart-wrap{position:relative;width:100%;min-height:240px}
+.mkt-chart-svg{display:block;width:100%;height:auto;overflow:visible;touch-action:pan-y}
+.mkt-chart-grid{stroke:var(--line);stroke-width:1;stroke-dasharray:3 4;opacity:.75}
+.mkt-chart-ax{fill:var(--muted);font-size:11px;font-family:Inter,system-ui,sans-serif}
+.mkt-chart-line{fill:none;stroke:var(--gold);stroke-width:2.4;stroke-linejoin:round;stroke-linecap:round}
+.mkt-chart-xhair{stroke:var(--gold);stroke-width:1;stroke-dasharray:3 3;opacity:.75}
+.mkt-chart-dot{fill:var(--gold2);stroke:var(--bg);stroke-width:2}
+.mkt-chart-tip{position:absolute;top:10px;left:14px;pointer-events:none;background:var(--card2);border:1px solid rgba(226,177,92,.45);border-radius:10px;padding:7px 11px;font-size:12px;box-shadow:0 8px 24px rgba(0,0,0,.28);z-index:2;transition:opacity .12s}
+.mkt-chart-tip.hidden{opacity:0;visibility:hidden}
+.mkt-chart-tip b{display:block;font-size:14px;color:var(--gold)}
+.mkt-chart-tip span{color:var(--muted);font-size:11px}
+.mkt-chart-stats{display:flex;flex-wrap:wrap;gap:14px;margin-top:10px;padding-top:10px;border-top:1px solid var(--line);font-size:12px;color:var(--muted)}
+.mkt-chart-stats b{color:var(--text)}
+
+/* Search & controls */
+.mkt-search{background:var(--input-bg);border:1px solid var(--line);border-radius:10px;color:var(--text);font:500 13px/1.2 Inter,system-ui,sans-serif;padding:7px 12px;min-width:180px;max-width:100%;outline:none}
+.mkt-search:focus{border-color:var(--gold)}
+.mkt-search::placeholder{color:var(--muted)}
+
+/* Tables */
+.mkt-tbl-wrap{width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.mkt-tbl{width:100%;border-collapse:collapse;font-size:13px}
+.mkt-tbl th{text-align:left;padding:10px 10px;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);border-bottom:1px solid var(--line);white-space:nowrap;user-select:none}
+.mkt-tbl th.num,.mkt-tbl td.num{text-align:right;font-variant-numeric:tabular-nums}
+.mkt-tbl th.sortable{cursor:pointer}
+.mkt-tbl th.sortable:hover{color:var(--gold)}
+.mkt-tbl th.sorted{color:var(--gold)}
+.mkt-tbl td{padding:11px 10px;border-bottom:1px solid var(--line);vertical-align:middle;white-space:nowrap}
+.mkt-tbl tbody tr:hover{background:var(--card2)}
+.mkt-tbl tbody tr.mkt-bsv-pin{background:rgba(226,177,92,.11);border-top:1.5px solid rgba(226,177,92,.65);border-bottom:1.5px solid rgba(226,177,92,.65)}
+html[data-theme="light"] .mkt-tbl tbody tr.mkt-bsv-pin{background:rgba(138,99,9,.09);border-top:1.5px solid rgba(138,99,9,.45);border-bottom:1.5px solid rgba(138,99,9,.45)}
+.mkt-tbl tbody tr.mkt-bsv-pin:hover{background:rgba(226,177,92,.17)}
+.mkt-coin-cell{display:flex;align-items:center;gap:10px;min-width:0}
+.mkt-badge{flex:0 0 30px;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-size:10px;font-weight:800;letter-spacing:-.02em;background:var(--card2);border:1px solid var(--line);color:var(--text)}
+.mkt-badge-bsv{background:linear-gradient(135deg,var(--gold2),var(--gold));color:#1a1303;border-color:var(--gold2)}
+.mkt-coin-name{display:flex;flex-direction:column;min-width:0}
+.mkt-coin-name b{font-weight:700;color:var(--text);font-size:13px;overflow:hidden;text-overflow:ellipsis;max-width:170px}
+.mkt-coin-name span{font-size:11px;color:var(--muted);display:flex;align-items:center;gap:5px}
+.mkt-pin-tag{display:inline-flex;align-items:center;padding:1px 6px;border-radius:999px;font-size:10px;font-weight:700;background:var(--gold);color:var(--btn-text)}
+.mkt-ex-name{display:flex;align-items:center;gap:9px}
+.mkt-ex-ico{flex:0 0 26px;width:26px;height:26px;border-radius:8px;display:grid;place-items:center;font-size:10px;font-weight:800;background:var(--accent-soft);color:var(--gold);border:1px solid rgba(226,177,92,.28)}
+.mkt-pair{font-weight:700;color:var(--text)}
+.mkt-share-wrap{display:inline-flex;align-items:center;gap:7px;justify-content:flex-end}
+.mkt-share-bar{width:46px;height:5px;border-radius:999px;background:var(--card2);overflow:hidden;display:inline-block}
+.mkt-share-fill{height:100%;background:var(--gold);border-radius:999px}
+.mkt-link{display:inline-flex;align-items:center;gap:4px;padding:4px 9px;border-radius:8px;border:1px solid var(--line);color:var(--gold);text-decoration:none;font-size:12px;font-weight:600}
+.mkt-link:hover{border-color:var(--gold);background:var(--accent-soft)}
+.mkt-chg-up{color:var(--ok);font-weight:700}
+.mkt-chg-dn{color:var(--err);font-weight:700}
+.mkt-chg-flat{color:var(--muted);font-weight:600}
+.mkt-spark{display:block;width:92px;height:28px;margin-left:auto}
+.mkt-foot-btn-row{display:flex;justify-content:center;margin-top:14px}
+.mkt-more-btn{padding:8px 18px;border-radius:10px;border:1px solid var(--line);background:var(--card2);color:var(--text);font:600 13px/1 Inter,system-ui,sans-serif;cursor:pointer}
+.mkt-more-btn:hover{border-color:var(--gold);color:var(--gold)}
+
+/* States */
+.mkt-loading,.mkt-err{padding:24px 16px;text-align:center;color:var(--muted);font-size:13px}
+.mkt-err{color:var(--err)}
+.mkt-m-only{display:none}
+.mkt-nowrap{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mkt-attr{text-align:center;font-size:12px;color:var(--muted);margin:10px 0 0;padding:4px 0}
+
+/* Responsive */
+@media (max-width:1020px){
+  .mkt-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .mkt-kpi-hero{grid-column:1 / -1}
+}
+@media (max-width:720px){
+  .mkt-panel{padding:4px 0 28px}
+  .mkt-head{padding:14px}
+  .mkt-card{padding:14px}
+  .mkt-kpis{grid-template-columns:1fr}
+  .mkt-search{width:100%;min-width:0}
+  .mkt-card-tools{width:100%;justify-content:space-between}
+  .mkt-tbl-wrap{overflow-x:visible}
+  /* Mobile card-table for Exchanges and Top Coins: zero horizontal overflow */
+  .mkt-tbl.mkt-mob-cards thead{display:none}
+  .mkt-tbl.mkt-mob-cards tbody{display:flex;flex-direction:column;gap:8px}
+  .mkt-tbl.mkt-mob-cards tr{display:grid;grid-template-columns:1fr auto;gap:4px 10px;padding:11px 12px;border:1px solid var(--line);border-radius:12px;background:var(--card2)}
+  .mkt-tbl.mkt-mob-cards td{padding:2px 0;border:0;white-space:normal}
+  .mkt-tbl.mkt-mob-cards td.mkt-m-hide{display:none}
+  .mkt-m-only{display:inline}
+  .mkt-tbl.mkt-mob-cards td.mkt-m-full{grid-column:1 / -1;display:flex;align-items:center;justify-content:space-between;gap:8px;padding-top:6px;margin-top:4px;border-top:1px solid var(--line)}
+  .mkt-coin-name b{max-width:165px}
+}

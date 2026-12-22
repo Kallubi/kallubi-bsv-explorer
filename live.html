@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head><meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/>
+<meta content="default-src 'none'; font-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self' https://node.kallubi-bsv-explorer.de https://api.coingecko.com https://api.coinpaprika.com; manifest-src 'self'; media-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'" http-equiv="Content-Security-Policy"/>
+<meta content="2026-11-18-c17s3b-live-precision" name="kallubi-build"/>
+<meta content="#07070a" name="theme-color"/>
+<meta content="strict-origin-when-cross-origin" name="referrer"/>
+<title>Kallubi Live | Bitcoin SV network activity</title>
+<link href="/manifest.webmanifest" rel="manifest"/>
+<link href="/live.css?v=lwm1208" rel="stylesheet"/>
+<link href="/tokens.css?v=c17ws" rel="stylesheet"/><meta content="Follow Bitcoin SV (BSV) network activity, recent blocks and transaction statistics in Kallubi Live." name="description"/><meta content="website" property="og:type"/><meta content="Kallubi" property="og:site_name"/><meta content="Kallubi Live | Bitcoin SV network activity" property="og:title"/><meta content="Follow Bitcoin SV (BSV) network activity, recent blocks and transaction statistics in Kallubi Live." property="og:description"/><meta content="https://kallubi-bsv-explorer.de/live" property="og:url"/><meta content="https://kallubi-bsv-explorer.de/media/kallubi-share-1200x630.png" property="og:image"/><meta content="1200" property="og:image:width"/><meta content="630" property="og:image:height"/><meta content="Kallubi — Explore BSV. Find your coins. Gold K and warm-white Kallubi wordmark on black." property="og:image:alt"/><meta content="summary_large_image" name="twitter:card"/><meta content="Kallubi Live | Bitcoin SV network activity" name="twitter:title"/><meta content="Follow Bitcoin SV (BSV) network activity, recent blocks and transaction statistics in Kallubi Live." name="twitter:description"/><meta content="https://kallubi-bsv-explorer.de/media/kallubi-share-1200x630.png" name="twitter:image"/><meta content="Kallubi — Explore BSV. Find your coins." name="twitter:image:alt"/><link href="https://kallubi-bsv-explorer.de/live" rel="canonical"/><link href="/favicon.svg" rel="icon" type="image/svg+xml"/><link href="/favicon.ico" rel="icon" sizes="any" type="image/x-icon"/><link href="/favicon-32.png" rel="icon" sizes="32x32" type="image/png"/><link href="/apple-touch-icon.png" rel="apple-touch-icon" sizes="180x180"/><link as="font" crossorigin="anonymous" href="/fonts/Inter-latin-400.woff2" rel="preload" type="font/woff2"/><link as="font" crossorigin="anonymous" href="/fonts/Inter-latin-600.woff2" rel="preload" type="font/woff2"/><link as="font" crossorigin="anonymous" href="/fonts/Inter-latin-700.woff2" rel="preload" type="font/woff2"/><link as="font" crossorigin="anonymous" href="/fonts/Inter-latin-800.woff2" rel="preload" type="font/woff2"/></head>
+<body data-k-page="live">
+<div class="lw" id="lw"><section class="lw-titlebar"><div><h1>Kallubi Live-Wall</h1><p data-i="sub"></p></div><span class="lw-px" id="lwPx" data-state="loading"><span class="lw-px-i"><span class="lw-px-c">EUR</span><b class="lw-px-v" id="pxEurV">–</b><span class="lw-px-d" id="pxEurD"></span></span><span class="lw-px-i"><span class="lw-px-c">USD</span><b class="lw-px-v" id="pxUsdV">–</b><span class="lw-px-d" id="pxUsdD"></span></span></span><div class="lw-tb-r"><span class="lw-proof" data-src="connecting" id="proof"><img alt="" aria-hidden="true" class="lw-proof-k" decoding="async" height="16" src="/media/kallubi-mark.svg" width="16"/><span class="lw-proof-src" id="proofSrc"></span><span class="lw-proof-x" id="proofH"></span><span class="lw-proof-x" id="proofSync"></span><span class="lw-proof-x lw-proof-ms" id="proofMs"></span></span><span class="lw-pill" data-state="connecting" id="pill"><span aria-hidden="true" class="lw-dot"></span><span id="pillTxt">…</span></span><button aria-pressed="false" class="lw-btn lw-tb-btn" id="soundBtn" type="button"></button><button aria-pressed="false" class="lw-btn lw-tb-btn lw-music-btn" id="musicBtn" type="button"><svg class="lw-music-i" aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="15" height="15"><path d="M9 18V5.2l11-2.2v12.6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="6.5" cy="18" r="2.6" fill="currentColor"/><circle cx="17.5" cy="15.6" r="2.6" fill="currentColor"/><path class="lw-music-slash" d="M3.5 3.5l17 17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span class="lw-music-t" id="musicTxt"></span></button><button aria-pressed="false" class="lw-btn lw-tb-btn lw-tv-btn" id="tvBtn" type="button"></button></div></section>
+<header class="lw-head">
+<a class="lw-brand" href="/" id="brandLink" title="Kallubi BSV Explorer">
+<span class="lw-logo"><img alt="Kallubi" decoding="async" height="128" src="/media/kallubi-mark.svg" width="128"/></span>
+<span class="lw-brand-txt"><span class="lw-title">Kallubi <b>Live-Wall</b></span><span class="lw-sub" data-i="sub"></span></span>
+</a>
+<div class="lw-head-r">
+<span class="lw-url">kallubi-bsv-explorer.de/live</span>
+</div>
+</header>
+<main class="lw-main">
+<section aria-labelledby="mapTitle" class="lw-card lw-mapcard">
+<div class="lw-card-h"><h2 class="lw-lbl" data-i="pulse" id="mapTitle"></h2><span class="lw-seen"><b id="seenVal">0</b> <span data-i="seen"></span><span class="lw-muted lw-small" id="refreshTxt"></span></span></div>
+<div class="lw-mapwrap"><div class="lw-map" data-net="none" id="map"><canvas aria-hidden="true" id="mapDots"></canvas><svg aria-hidden="true" id="mapSvg"></svg><canvas aria-hidden="true" id="mapFx"></canvas></div>
+<div aria-hidden="true" class="lw-map-flash" id="skyFlash"></div>
+<div aria-live="polite" class="lw-bb" id="blockBanner" role="status"><span class="lw-bb-k" id="bbK"></span><span id="bbH"></span><span class="lw-bb-n" id="bbN"></span><span class="lw-bb-n" id="bbS"></span></div>
+<div aria-live="polite" class="lw-sky-toast" id="skyToast" role="status"></div>
+<div aria-live="polite" class="lw-scene" hidden id="scene" role="status"><div class="lw-sc-box">
+<div class="lw-sc-top"><span class="lw-sc-kick" id="scKick"></span><button aria-label="Close" class="lw-sc-x" id="scClose" type="button">×</button></div>
+<div class="lw-sc-big" id="scBig"></div><div class="lw-sc-sub" id="scSub"></div><div class="lw-sc-meta" id="scMeta"></div><div class="lw-sc-note" id="scNote"></div><div class="lw-sc-more" id="scMore"></div>
+<div class="lw-sc-act"><button class="lw-btn lw-sc-share" id="scShare" type="button"></button><a class="lw-btn" href="/" id="scOpen"></a></div><div class="lw-sc-url" hidden id="scUrl"></div></div></div>
+</div>
+<div class="lw-legend">
+<span><i class="lw-lg-node"></i><span data-i="lgNodes"></span></span>
+<span><i class="lw-lg-pulse"></i><span data-i="lgPulse"></span></span>
+<span class="lw-muted" data-i="lgNote"></span>
+<span class="lw-pnote lw-hidden" id="pulseNote" role="note"></span>
+<span class="lw-muted lw-netnote" id="netNote"></span>
+<span class="lw-attr"><span id="attrMap"></span> · <a href="https://db-ip.com" rel="noopener" target="_blank">IP Geolocation by DB-IP</a></span>
+</div>
+</section>
+<section class="lw-side">
+<div class="lw-card lw-hero">
+<div class="lw-lbl" id="heroLbl"></div>
+<div class="lw-hero-v" id="heroVal">–</div>
+<div class="lw-sm" id="heroSub"></div>
+</div>
+<div class="lw-two">
+<div class="lw-card lw-tile" id="tileTps"><div class="lw-lbl" data-i="tps"></div><div class="lw-v" id="tpsVal">–</div><div class="lw-sm" id="tpsSub"></div><div class="lw-sm lw-peak" id="tpsPeak"></div></div>
+<div class="lw-card lw-tile" id="tileFee"><div class="lw-lbl" data-i="fee" id="feeLbl"></div><div class="lw-v"><span id="feeVal">–</span> <small>sats</small></div><div class="lw-sm" id="feeSub"></div></div>
+</div>
+<div class="lw-two">
+<div class="lw-card lw-tile" id="tileHeight"><div class="lw-lbl" data-i="height"></div><div class="lw-v" id="heightVal">–</div><div class="lw-sm" id="heightSub"></div></div>
+<div class="lw-card lw-tile" id="tileBlock"><div class="lw-lbl" data-i="lastBlock"></div><div class="lw-v"><span id="blockVal">–</span> <small id="blockUnit"></small></div><div class="lw-sm" id="blockSub"></div></div>
+</div>
+<div class="lw-card lw-sparkcard" id="sparkCard">
+<div class="lw-lbl" id="sparkLbl"></div>
+<div class="lw-spark" id="spark"></div>
+<div class="lw-axis"><span id="sparkFrom"></span><span id="sparkMax"></span><span id="sparkTo"></span></div>
+</div>
+</section>
+</main>
+<section aria-labelledby="precTitle" class="lw-card lw-prec" id="precCard">
+<div class="lw-card-h"><h2 class="lw-lbl" id="precTitle"></h2><span class="lw-muted lw-small" id="precSub"></span></div>
+<div class="lw-prec-grid" id="precGrid">
+<div class="lw-pm" id="pmArr"><div class="lw-pm-l" id="pmArrL"></div><div class="lw-pm-v" id="pmArrV">–</div><div class="lw-pm-n" id="pmArrN"></div></div>
+<div class="lw-pm" id="pmDel"><div class="lw-pm-l" id="pmDelL"></div><div class="lw-pm-v" id="pmDelV">–</div><div class="lw-pm-n" id="pmDelN"></div></div>
+<div class="lw-pm" id="pmInt"><div class="lw-pm-l" id="pmIntL"></div><div class="lw-pm-v" id="pmIntV">–</div><div class="lw-pm-n" id="pmIntN"></div></div>
+<div class="lw-pm" id="pmSrc"><div class="lw-pm-l" id="pmSrcL"></div><div class="lw-pm-v" id="pmSrcV">–</div><div class="lw-pm-n" id="pmSrcN"></div></div>
+<div class="lw-pm" id="pmFee"><div class="lw-pm-l" id="pmFeeL"></div><div class="lw-pm-v" id="pmFeeV">–</div><div class="lw-pm-n" id="pmFeeN"></div></div>
+<div class="lw-pm" id="pmMp"><div class="lw-pm-l" id="pmMpL"></div><div class="lw-pm-v" id="pmMpV">–</div><div class="lw-pm-n" id="pmMpN"></div></div>
+<div class="lw-pm" id="pmPeer"><div class="lw-pm-l" id="pmPeerL"></div><div class="lw-pm-v" id="pmPeerV">–</div><div class="lw-pm-n" id="pmPeerN"></div></div>
+<div class="lw-pm" id="pmTps"><div class="lw-pm-l" id="pmTpsL"></div><div class="lw-pm-v" id="pmTpsV">–</div><div class="lw-pm-n" id="pmTpsN"></div></div>
+</div>
+<div class="lw-top" hidden id="topMoves"><span class="lw-lbl" id="topTitle"></span><span class="lw-top-list" id="topList"></span><span class="lw-muted lw-small" id="topCov"></span></div>
+<details class="lw-how" id="precHow"><summary id="precHowS"></summary><ul id="precHowL"></ul></details>
+</section>
+<section aria-labelledby="streamTitle" class="lw-card lw-stream" id="streamCard">
+<div class="lw-card-h"><h2 class="lw-lbl" data-i="stream" id="streamTitle"></h2><span class="lw-stream-stats"><span class="lw-live-tps"><b id="liveTpsVal">–</b> <span data-i="liveTps"></span></span><span class="lw-muted" id="mpTxt"></span></span></div>
+<div class="lw-stream-body">
+<div class="lw-pool" id="pool"><canvas aria-hidden="true" id="poolCv"></canvas><span class="lw-pool-empty" id="poolEmpty"></span></div>
+<div aria-live="polite" class="lw-blockbox" id="blockBox" role="status">
+<div class="lw-lbl" data-i="bmTitle"></div>
+<div class="lw-bm-h" id="bmH">–</div>
+<div class="lw-sm" id="bmTx"></div>
+<div class="lw-sm" id="bmGap"></div>
+<div class="lw-sm" id="bmFound"></div>
+<div class="lw-sm lw-bm-more" id="bmMore"></div>
+</div>
+</div>
+<div class="lw-stream-note lw-muted" id="streamNote"></div>
+</section>
+<section aria-labelledby="tickTitle" class="lw-card lw-ticker">
+<h2 class="lw-lbl" data-i="latest" id="tickTitle"></h2>
+<div aria-live="off" class="lw-chips" id="chips"></div>
+</section>
+<footer class="lw-foot">
+<span><span data-i="built"></span> <b>Bitcoin SV</b> · kallubi-bsv-explorer.de · @KallubiBSV</span>
+<span class="lw-foot-r">
+<button class="lw-btn" id="langBtn" type="button">DE</button>
+<a class="lw-btn" data-i="explorer" href="/" id="explorerLink"></a>
+</span>
+</footer>
+</div>
+<script src="/live-geo.js?v=c17s3"></script>
+<script src="/live-node.js?v=c17s3b"></script>
+<script src="/live.js?v=lw1208e"></script>
+<script src="/live-fx.js?v=lwm1208"></script><script src="/live-music.js?v=lwm1208"></script><script src="/live-price.js?v=lw1208b"></script>
+<script src="/shell.js?v=assoc1313"></script></body>
+</html>
+

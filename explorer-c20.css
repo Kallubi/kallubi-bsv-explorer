@@ -1,0 +1,240 @@
+/* Kallubi Explorer c20 design: official metallic gold, depth, hero, live bar, friendly states.
+   Does not change Pay Button button.js. */
+:root,html[data-theme="dark"]{
+  --gold:#e2b15c;
+  --gold2:#fde29c;
+  --gold3:#986d2e;
+  --accent:#e2b15c;
+  --accent-soft:rgba(226,177,92,.10);
+  --k-gold:#e2b15c;
+  --k-gold2:#fde29c;
+  --link:#fde29c;
+  --k-card-shadow:0 18px 40px rgba(0,0,0,.38), inset 0 1px 0 rgba(253,226,156,.07);
+  --k-gold-grad:linear-gradient(180deg,#fde29c 0%,#e2b15c 50%,#986d2e 100%);
+}
+html[data-theme="light"]{
+  --gold:#986d2e;
+  --gold2:#765400;
+  --gold3:#c89546;
+  --accent:#986d2e;
+  --accent-soft:rgba(152,109,46,.10);
+  --k-gold:#986d2e;
+  --k-gold2:#c89546;
+  --link:#765400;
+  --k-card-shadow:0 10px 28px rgba(40,30,10,.08), inset 0 1px 0 rgba(253,226,156,.35);
+}
+.ks-gold{
+  background:var(--k-gold-grad);
+  -webkit-background-clip:text;background-clip:text;
+  -webkit-text-fill-color:transparent;
+  color:#e2b15c;
+}
+.btn-primary,button.btn-primary,.ks-lang button[aria-pressed=true],.ks-skip{
+  background:var(--k-gold-grad)!important;
+  color:#211905!important;
+  border:0!important;
+  box-shadow:0 8px 20px rgba(152,109,46,.25);
+}
+.k-card,.card,.stat,.ks-shortcut,.k-tile,.fav-card,.k-ai-card,.k-hn,.pb-hero,.kc-hero,
+.ks-livecell,.ks-feed .k-card,.ks-empty{
+  box-shadow:var(--k-card-shadow);
+}
+/* 3: do not break numbers/times mid-glyph */
+.stat .v,.k-tv,.k-p{
+  word-break:normal!important;
+  overflow-wrap:normal;
+  font-variant-numeric:tabular-nums;
+}
+.stat .v,.ks-nowrap,.k-tv,#priceEurVal,#priceVal{
+  white-space:nowrap;
+}
+.ks-time-day,.ks-time-clk{display:block;white-space:nowrap}
+.ks-time-rel{font-size:.72rem;color:var(--muted);font-weight:500;white-space:nowrap}
+
+/* 5: header is the lockup only */
+.ks-brand-descriptor{display:none!important}
+
+/* 11: subtle December glow, no kitsch */
+html.ks-december body,
+html.ks-december .app-shell{
+  background:
+    radial-gradient(ellipse 80% 42% at 50% -8%, rgba(253,226,156,.08), transparent 58%),
+    radial-gradient(ellipse 36% 24% at 88% 0%, rgba(152,109,46,.10), transparent 50%),
+    var(--bg);
+}
+html[data-theme="light"].ks-december body,
+html[data-theme="light"].ks-december .app-shell{
+  background:
+    radial-gradient(ellipse 80% 42% at 50% -8%, rgba(226,177,92,.12), transparent 58%),
+    var(--bg);
+}
+
+/* 1: hero */
+.ks-hero{text-align:center;padding:22px 0 8px}
+.ks-kicker{font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--gold3);margin:0 0 10px}
+.ks-hero h1{font-size:clamp(28px,4.4vw,52px);font-weight:800;letter-spacing:-1.2px;line-height:1.08;margin:0 0 10px}
+.ks-hero h1 span{display:block}
+.ks-hero-sub{color:var(--muted);font-size:16px;margin:0 0 8px}
+.ks-home-title{display:none}
+
+/* live bar */
+.ks-livebar{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin:18px 0 22px}
+.ks-livecell{background:linear-gradient(180deg,#191920,#121218);border:1px solid rgba(253,226,156,.10);border-radius:16px;padding:16px 16px 14px;min-width:0}
+html[data-theme="light"] .ks-livecell{background:linear-gradient(180deg,#fff,#f7f6f2);border-color:var(--line)}
+.ks-livecell .k-lbl{margin-bottom:6px}
+.ks-livecell .k-tv,.ks-livecell .k-p{font-size:clamp(18px,2vw,26px);font-weight:800;letter-spacing:-.4px;line-height:1.15;color:var(--text)}
+.ks-livecell .k-tv.ks-gold-num{background:var(--k-gold-grad);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.ks-livecell .k-ts,.ks-livecell .k-c{font-size:11px;color:var(--muted);margin-top:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ks-livebar .k-tspark{display:none}
+.ks-home-legacy{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}
+
+/* 6: skeletons */
+.ks-skel,.ks-skel-on{
+  position:relative;color:transparent!important;-webkit-text-fill-color:transparent!important;
+  background:linear-gradient(90deg,rgba(253,226,156,.06),rgba(253,226,156,.16),rgba(253,226,156,.06))!important;
+  background-size:200% 100%!important;
+  animation:ksShimmer 1.2s ease-in-out infinite;
+  border-radius:8px;min-height:1.1em;min-width:3.2em;display:inline-block;
+}
+@keyframes ksShimmer{0%{background-position:100% 0}100%{background-position:-100% 0}}
+@media (prefers-reduced-motion:reduce){.ks-skel,.ks-skel-on{animation:none;background:rgba(253,226,156,.12)!important}}
+
+/* 2: two-column feed */
+.ks-feed{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:0 0 20px}
+.ks-feed .k-card{padding:18px 18px 8px}
+.ks-feed-row{display:grid;grid-template-columns:92px 1fr auto auto;gap:8px;align-items:baseline;padding:11px 4px;border-top:1px solid var(--line);font-size:13px}
+.ks-feed-row:first-of-type{border-top:0}
+.ks-feed-row b,.ks-tx-id{color:var(--gold2);font-weight:700}
+html[data-theme="light"] .ks-feed-row b,html[data-theme="light"] .ks-tx-id{color:var(--gold)}
+.ks-feed-row .mut,.ks-tx-meta{color:var(--muted);font-size:12px}
+.ks-tx-row{display:flex;justify-content:space-between;gap:10px;align-items:baseline;padding:11px 4px;border-top:1px solid var(--line)}
+.ks-tx-row:first-of-type{border-top:0}
+.k-table .hide-copy{display:none}
+
+/* 4: friendly empty/error */
+.ks-empty{max-width:640px;margin:28px auto;padding:36px 32px;text-align:center;border:1px solid rgba(253,226,156,.12);border-radius:20px;background:linear-gradient(180deg,#191920,#121218)}
+html[data-theme="light"] .ks-empty{background:#fff;border-color:var(--line)}
+.ks-empty h2{font-size:26px;margin:0 0 10px;font-weight:800}
+.ks-empty p{color:var(--muted);margin:0 0 18px}
+.ks-empty-mark{width:72px;height:72px;object-fit:contain;margin:0 auto 14px;display:block}
+.ks-empty-actions{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.ks-empty-actions button,.ks-empty-actions a{min-height:44px}
+.msg.err,.msg.err#statusEl,main .msg.err{
+  background:transparent!important;
+  border:0!important;
+  box-shadow:none!important;
+  color:var(--text)!important;
+  padding:0!important;
+  max-width:none!important;
+}
+.ks-empty h2{color:var(--text)!important}
+
+/* 10: free K, no tile */
+.pb-orb,.kc-orb{
+  background:transparent!important;
+  box-shadow:none!important;
+  filter:none!important;
+  border-radius:0!important;
+  width:auto!important;height:auto!important;
+  padding:0!important;
+}
+.pb-orb::before,.pb-orb::after,.kc-orb::before,.kc-orb::after{display:none!important}
+.pb-logo,.kc-logo{
+  width:72px!important;height:72px!important;
+  border-radius:0!important;
+  object-fit:contain!important;
+  filter:none!important;
+  background:transparent!important;
+}
+
+/* 11: footer */
+.ks-footer{align-items:flex-end;padding-top:28px!important;margin-top:36px!important}
+.ks-footer-note{font-size:12px;color:var(--muted);margin-top:4px!important;max-width:420px}
+
+@media (max-width:900px){
+  .ks-livebar{grid-template-columns:1fr 1fr}
+  .ks-livecell:last-child{grid-column:1/-1}
+  .ks-feed{grid-template-columns:1fr}
+  .ks-hero h1{font-size:28px;letter-spacing:-.6px}
+  .ks-feed-row{grid-template-columns:80px 1fr auto; }
+  .ks-feed-row .hide-m{display:none}
+}
+@media (max-width:760px){
+  .ks-hero{padding:16px 0 6px}
+  .ks-hero-sub{font-size:13px}
+  .ks-livebar{gap:8px;margin:12px 0 16px}
+  .ks-livecell{padding:12px}
+  .ks-livecell .k-tv,.ks-livecell .k-p{font-size:20px}
+}
+
+/* c20 fix: hero first, then search (search stays visible on result pages) */
+.ks-masthead{max-width:1100px;margin:0 auto}
+.ks-masthead .k-search{padding-top:10px}
+body:has(#home.hidden) .ks-hero{display:none}
+body:has(#home.hidden) .ks-masthead .k-search{padding-top:18px}
+@media (max-width:900px){
+  .ks-masthead .k-search{padding-top:8px}
+  body:has(#home.hidden) .ks-masthead .k-search{padding-top:12px}
+}
+
+/* BSV-Kurs tile: DE = EUR big + USD small; EN = USD big + EUR small */
+.ks-pxcell{min-width:0;display:flex;flex-direction:column}
+.ks-pxcell .k-lbl{order:0}
+.ks-px-eur,.ks-px-usd{min-width:0}
+.ks-pxcell .ks-px-eur,.ks-pxcell .ks-px-usd{display:flex;flex-direction:column;min-width:0}
+html:not([lang="en"]) .ks-pxcell .ks-px-eur{order:1}
+html:not([lang="en"]) .ks-pxcell .ks-px-usd{order:2}
+html[lang="en"] .ks-pxcell .ks-px-usd{order:1}
+html[lang="en"] .ks-pxcell .ks-px-eur{order:2}
+/* primary typography comes from .ks-livecell .k-p / .k-c */
+html:not([lang="en"]) .ks-pxcell .ks-px-usd,
+html[lang="en"] .ks-pxcell .ks-px-eur{
+  flex-direction:row;align-items:baseline;gap:6px;margin-top:3px;min-width:0;
+}
+html:not([lang="en"]) .ks-pxcell .ks-px-usd .k-p,
+html[lang="en"] .ks-pxcell .ks-px-eur .k-p{
+  font-size:12px;font-weight:600;letter-spacing:0;line-height:1.2;color:var(--muted);
+  white-space:nowrap;
+}
+html:not([lang="en"]) .ks-pxcell .ks-px-usd .k-c,
+html[lang="en"] .ks-pxcell .ks-px-eur .k-c{
+  font-size:11px;margin-top:0;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+@media (max-width:760px){
+  html:not([lang="en"]) .ks-pxcell .ks-px-usd .k-p,
+  html[lang="en"] .ks-pxcell .ks-px-eur .k-p{font-size:12px}
+}
+
+/* Tools menu: last item (Status/API) must stay fully visible at 1280x800 and shorter */
+.ks-desktop-nav .ks-menu{
+  box-sizing:border-box;
+  max-height:calc(100vh - 108px);
+  max-height:calc(100dvh - 108px);
+  overflow-x:hidden;
+  overflow-y:auto;
+  overscroll-behavior:contain;
+  padding:10px 12px 20px;
+}
+.ks-desktop-nav .ks-menu a{min-height:36px;padding:7px 10px}
+.ks-desktop-nav .ks-menu h3{margin:8px 10px 2px}
+@media (max-height:900px){
+  .ks-desktop-nav .ks-menu a{min-height:34px;padding:6px 10px}
+  .ks-desktop-nav .ks-menu h3{margin:6px 10px 0}
+}
+/* c21: one more menu group (Site Check) - keep the last item visible at 1280x800 */
+@media (max-height:860px){
+  .ks-desktop-nav .ks-menu a{min-height:31px;padding:5px 10px}
+  .ks-desktop-nav .ks-menu h3{margin:5px 10px 0}
+}
+
+/* Mobile roadmap columns: Fertig, then In Arbeit / Als Nächstes, then Später */
+@media (max-width:799px){
+  .roadmap-col.done{order:0}
+  .roadmap-col.next{order:1}
+  .roadmap-col.later{order:2}
+}
+
+/* Longer German roadmap labels: keep them on one line without looking cramped */
+html[lang="de"] .roadmap-pill{letter-spacing:.02em;white-space:nowrap}
+html[lang="de"] .roadmap-timeline .tl-label{letter-spacing:.03em}
+html[lang="de"] .roadmap-col h3 .rm-badge{letter-spacing:.03em}
