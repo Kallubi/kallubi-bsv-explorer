@@ -23,6 +23,9 @@
       walletAllSums: 'Alle Prüfsummen (SHA256SUMS.txt)',
       walletGuide: 'Benutzeranleitung (DE/EN PDF)',
       walletRecovery: 'Alte Wallet wiederherstellen? → Recovery Guide',
+      walletAiHubDesc: 'Lokales Cockpit für deinen eigenen KI-PC — Windows 11, Linux, macOS und Handy-PWA. Universal-Paket als ZIP im GitHub Release v1.0.0.',
+      walletAiHubMeta: 'Universal · Windows 11, Linux, macOS & Handy-PWA · GitHub Release v1.0.0',
+      walletAiHubDetails: 'Alle Downloads & Anleitung → AI Hub',
       pbKicker: 'Kallubi Pay Button',
       pbTitle: 'BSV auf jeder Website akzeptieren — mit einer Zeile Code.',
       pbSub: 'Konfiguriere deinen goldenen „Pay with BSV“-Button mit QR-Code und Zahlungserkennung. Keine Registrierung, keine Gebühren, direkt auf deine Adresse.',
@@ -117,6 +120,9 @@
       walletAllSums: 'All Checksums (SHA256SUMS.txt)',
       walletGuide: 'User Guide (DE/EN PDF)',
       walletRecovery: 'Need to recover an old wallet? → Recovery Guide',
+      walletAiHubDesc: 'Local cockpit for your own AI workstation — Windows 11, Linux, macOS, and Mobile PWA. Universal package as ZIP in the GitHub Release v1.0.0.',
+      walletAiHubMeta: 'Universal · Windows 11, Linux, macOS & Mobile PWA · GitHub Release v1.0.0',
+      walletAiHubDetails: 'All downloads & guide → AI Hub',
       pbKicker: 'Kallubi Pay Button',
       pbTitle: 'Accept BSV on any website — one line of code.',
       pbSub: 'Configure your gold “Pay with BSV” button with QR code and payment detection. No signup, zero fees, directly to your address.',
@@ -223,6 +229,7 @@
   function panelShell(activeId, title, sub, bodyHtml) {
     var tabs = [
       ['wallet', 'Wallet'],
+      ['aihub', 'AI Hub'],
       ['paybutton', 'Pay Button'],
       ['watch', 'Watchlist'],
       ['batch', 'Batch'],
@@ -302,6 +309,24 @@
         '<a class="btn-chip" href="' + I.esc(rel ? rel.sums : '/downloads/SHA256SUMS.txt') + '" rel="noopener">' + I.esc(L('walletAllSums')) + '</a>' +
         '<a class="btn-chip" href="' + I.esc(rel && rel.guide ? rel.guide.url : '/downloads/Kallubi_BSV_Wallet_Benutzeranleitung_DE_EN.pdf') + '" rel="noopener">' + I.esc(L('walletGuide')) + '</a>' +
         '<a class="btn-chip" href="/recovery">' + I.esc(L('walletRecovery')) + '</a>' +
+      '</div>' +
+      '<div class="p-card" id="walletAiHubDownload">' +
+        '<div class="p-card-top"><strong class="p-card-title">Kallubi AI Hub v1.0.0</strong><span class="p-badge">v1.0.0</span></div>' +
+        '<p class="p-meta">' + I.esc(L('walletAiHubDesc')) + '</p>' +
+        '<div class="wallet-file-list">' +
+          '<div class="wallet-file-row">' +
+            '<div class="wallet-file-info">' +
+              '<a class="btn-gold-sm" href="https://github.com/Kallubi/kallubi-ai-hub/releases/download/v1.0.0/kallubi-ai-hub-v1.0.0-universal.zip" rel="noopener" target="_blank">kallubi-ai-hub-v1.0.0-universal.zip</a>' +
+              '<span class="p-meta">' + I.esc(L('walletAiHubMeta')) + '</span>' +
+            '</div>' +
+            '<div class="mono p-sha" title="SHA-256">' + I.esc(L('walletSha')) + ': 458b86f61f297f1b4192b8ee2c7ebdb4f58e4d0b2b73fcc91da1d5eb6549082f</div>' +
+          '</div>' +
+        '</div>' +
+        '<div class="p-links-row">' +
+          '<button type="button" class="btn-chip" data-go-panel="aihub">' + I.esc(L('walletAiHubDetails')) + '</button>' +
+          '<a class="btn-chip" href="https://github.com/Kallubi/kallubi-ai-hub/releases/tag/v1.0.0" rel="noopener" target="_blank">GitHub Release v1.0.0</a>' +
+          '<a class="btn-chip" href="https://github.com/Kallubi/kallubi-ai-hub/releases/download/v1.0.0/SHA256SUMS.txt" rel="noopener" target="_blank">SHA256SUMS.txt</a>' +
+        '</div>' +
       '</div>';
 
     root.innerHTML = panelShell('wallet', L('walletTitle') + ' v' + ver, L('walletSub'), body);
