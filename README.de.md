@@ -21,7 +21,7 @@
 │  ┌──────────────────┐    ┌────────────────────────┐         │
 │  │  Bitcoin SV       │───▶│  Kallubi Address       │         │
 │  │  Full Node        │    │  Indexer               │         │
-│  │  (bitcoind)       │    │  (kallubi-master)      │         │
+│  │  (bitcoind)       │    │  (self-hosted)         │         │
 │  └──────────────────┘    └───────────┬────────────┘         │
 │                                      │                       │
 │  ┌───────────────────────────────────┴────────────┐         │
@@ -44,7 +44,7 @@
 │  └───────────────────────────────────────────────────┘       │
 │                                                              │
 │  ┌───────────────────────────────────────────────────┐       │
-│  │  Static Frontend (site/)                          │       │
+│  │  Static Frontend (repository root, js/)           │       │
 │  │  Pure HTML / CSS / vanilla JS · zero CDNs         │       │
 │  │  Self-hosted Inter fonts                          │       │
 │  │  Obsidian-Gold Dark · Alabaster-Gold Light        │       │
@@ -58,37 +58,37 @@
 
 | Ebene | Beschreibung |
 |---|---|
-| **Full Node + Address Indexer** | Eine dedizierte Bitcoin SV `bitcoind`-Instanz in Kombination mit dem Kallubi Address Indexer auf selbst gehörter Infrastruktur (`kallubi-master`), erreichbar über einen Cloudflare Tunnel. |
+| **Full Node + Address Indexer** | Eine dedizierte Bitcoin SV `bitcoind`-Instanz in Kombination mit dem Kallubi Address Indexer auf dem eigenen Server des Betreibers, erreichbar über einen Cloudflare Tunnel. |
 | **Cloudflare Worker API** | Stellt alle Explorer-Endpunkte und `/api/markets` bereit. Verwendet einen Per-Isolate-Memory-Cache, die Cloudflare Cache API und einen 24-Stunden-Fallback-Cache mit veralteten Daten. Liefert ausschließlich öffentliche Blockchain- und Marktdaten — ohne Besucher-Tracking, ohne IP-Protokollierung. |
-| **Optionaler Markt-Proxy** | Ein Cache-Proxy auf Basis von Python 3 ohne Abhängigkeiten (`master-markets-proxy/kallubi-markets-proxy.py`), der öffentliche BSV-Marktdaten von CoinPaprika und CoinGecko über die eigene Host-IP des Betreibers abruft, im RAM und in einer atomischen JSON-Datei zwischenspeichert (`/var/lib/kallubi-markets/cache.json`) und auf `127.0.0.1:8788` mit Bearer-Token-Authentifizierung bereitstellt. |
-| **Statisches Frontend** | Reines HTML/CSS/vanilla JS in `site/` ohne externe CDNs, selbst gehostete Inter-Schriften, reaktionsschnelles Layout, Dark- und Light-Theme sowie zweisprachige deutsche/englische Oberfläche. |
+| **Optionaler Markt-Proxy** | Ein Cache-Proxy auf Basis von Python 3 ohne Abhängigkeiten, der getrennt von diesem Repository betrieben wird und öffentliche BSV-Marktdaten von CoinPaprika und CoinGecko über die eigene Host-IP des Betreibers abruft, im RAM und in einer atomischen JSON-Datei zwischenspeichert (`/var/lib/kallubi-markets/cache.json`) und auf `127.0.0.1:8788` mit Bearer-Token-Authentifizierung bereitstellt. |
+| **Statisches Frontend** | Reines HTML/CSS/vanilla JS im Repository-Root und in `js/` ohne externe CDNs, selbst gehostete Inter-Schriften, reaktionsschnelles Layout, Dark- und Light-Theme sowie zweisprachige deutsche/englische Oberfläche. |
 
 ---
 
 ## Ansichten & Funktionen
 
-### Explorer-Startseite (`site/js/home.js`)
+### Explorer-Startseite (`js/home.js`)
 Live-Suche nach Blockhöhe, Block-Hash, Transaktions-ID oder BSV-Adresse. Zeigt Netzwerk-KPIs und die neuesten Blöcke an.
 
-### Blockdetails (`site/js/block.js`)
+### Blockdetails (`js/block.js`)
 Vollständige Block-Metadaten, Navigation zum vorherigen/nächsten Block und Transaktionsliste.
 
-### Transaktionsdetails (`site/js/tx.js`)
+### Transaktionsdetails (`js/tx.js`)
 Aufschlüsselung Inputs → Outputs, Coinbase-Erkennung, Decodierung und Anzeige von OP_RETURN-Payloads sowie Gebühren- und Größenmetriken.
 
-### Adressdetails (`site/js/address.js`)
+### Adressdetails (`js/address.js`)
 Guthaben, UTXOs, Transaktionsverlauf und ein reines SVG-QR-Code-Modal.
 
-### Märkte (`site/js/markets.js` + `worker/markets.js`)
+### Märkte (`js/markets.js`)
 BSV-KPIs (EUR/USD/BTC, Marktkapitalisierung, Volumen, Rang, Umlaufmenge, ATH/ATL), interaktive Kursverlaufs-Charts (24h/7d/30d/1y), BSV-Börsen und Handelspaare sowie eine Top-100-Coins-Tabelle mit angepinntem BSV-Eintrag und 7-Tage-Sparklines.
 
-### Netzwerk- und Node-Status (`site/js/network.js`)
+### Netzwerk- und Node-Status (`js/network.js`)
 Live-Node-Status und Netzwerk-Charts für Zeiträume von 24H, 7D, 30D und 90D.
 
-### Live-Mempool-Monitor (`site/js/live.js`)
+### Live-Mempool-Monitor (`js/live.js`)
 Mempool-Aktivität in Echtzeit.
 
-### Tools-Hub (`site/js/tools.js`)
+### Tools-Hub (`js/tools.js`)
 Werkzeuge aus dem Kallubi-Ökosystem, darunter Wallet, Pay Button, API-Dokumentation sowie Gebühren-/Decode-Tools.
 
 ---
@@ -97,12 +97,7 @@ Werkzeuge aus dem Kallubi-Ökosystem, darunter Wallet, Pay Button, API-Dokumenta
 
 Der Markts-Proxy läuft auf demselben Host wie der Full Node und ruft öffentliche Marktdaten (CoinPaprika + CoinGecko) über die eigene IP des Betreibers ab, wodurch Besucher-IPs vollständig aus Drittanbieter-Anfragen herausgehalten bleiben.
 
-### Dateien
-
-| Pfad | Zweck |
-|---|---|
-| `master-markets-proxy/kallubi-markets-proxy.py` | Cache-Proxy auf Basis von Python 3 ohne Abhängigkeiten |
-| `master-markets-proxy/kallubi-markets-proxy.service` | systemd-Unit-Datei |
+Der Proxy und seine Dienst-Dateien sind nicht Teil dieses Repositorys. Dieses Repository enthält nur das statische Frontend.
 
 ### Proxy-Endpunkte (`127.0.0.1:8788`)
 
@@ -116,13 +111,7 @@ Der Markts-Proxy läuft auf demselben Host wie der Full Node und ruft öffentlic
 
 ### Einrichtung
 
-1. **Den systemd-Dienst installieren:**
-
-   ```bash
-   sudo cp master-markets-proxy/kallubi-markets-proxy.service /etc/systemd/system/
-   sudo systemctl daemon-reload
-   sudo systemctl enable --now kallubi-markets-proxy
-   ```
+1. **Den Proxy als Dienst betreiben**, auf dem Host des eigenen BSV-Knotens / Reverse-Proxys, lauschend auf `127.0.0.1:8788`, und ihn über den Tunnel für den Cloudflare Worker erreichbar machen.
 
 2. **Die Cloudflare-Worker-Secrets konfigurieren:**
 
@@ -143,11 +132,13 @@ Der Proxy speichert Antworten im RAM und schreibt atomar nach `/var/lib/kallubi-
 
 ## Lokale Entwicklung
 
-`dev-server.mjs` liefert das statische Frontend lokal aus und leitet API-Aufrufe weiter, sodass sich straightforward ohne ein Deployment auf Cloudflare entwickeln und testen lässt.
+Das Frontend besteht aus reinem statischem HTML, CSS und JavaScript. Für die lokale Ansicht den Repository-Root mit einem beliebigen statischen Dateiserver ausliefern:
 
 ```bash
-node dev-server.mjs
+python3 -m http.server 8080
 ```
+
+Danach `http://127.0.0.1:8080/` öffnen. Ein statischer Dateiserver stellt die Explorer-API nicht bereit; Live-Daten zu Blockchain und Märkten kommen von der bereitgestellten API.
 
 ---
 
