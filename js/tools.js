@@ -10,7 +10,7 @@
 
     var integrated = [
       { id: 'wallet', badge: 'v1.0.5', t: de ? 'Kallubi Wallet' : 'Kallubi Wallet', d: de ? 'Non-custodial BSV-Wallet für Windows, Linux, macOS und Android inkl. SHA-256-Prüfsummen.' : 'Non-custodial BSV wallet for Windows, Linux, macOS, and Android with SHA-256 checksums.' },
-      { id: 'aihub', badge: 'v1.0.0', t: 'Kallubi AI Hub', d: de ? 'Lokales Cockpit für deinen KI-PC (Windows 11, Linux, macOS & Handy-PWA) inkl. DE/EN-Handbüchern und SHA-256.' : 'Local AI workstation cockpit for Windows 11, Linux, macOS & Mobile PWA with DE/EN handbooks and SHA-256.' },
+      { id: 'aihub', badge: 'v1.2.0', t: 'Kallubi AI Hub', d: de ? 'Lokales Cockpit für deinen KI-PC (Windows 11, Linux, macOS & Handy-PWA) inkl. DE/EN-Handbüchern und SHA-256.' : 'Local AI workstation cockpit for Windows 11, Linux, macOS & Mobile PWA with DE/EN handbooks and SHA-256.' },
       { id: 'paybutton', badge: '1-Line', t: 'Pay Button', d: de ? 'Interaktiver Generator für den goldenen „Pay with BSV“-Checkout-Button.' : 'Interactive builder for the gold “Pay with BSV” website checkout button.' },
       { id: 'watch', badge: 'Local', t: 'Watchlist', d: de ? 'BSV-Adressen, Transaktionen und Blockhöhen lokal im Browser beobachten.' : 'Track BSV addresses, transactions, and block heights locally in your browser.' },
       { id: 'batch', badge: '30x', t: 'Batch Lookup', d: de ? 'Bis zu 30 Adressen oder TXIDs gleichzeitig prüfen und als CSV exportieren.' : 'Check up to 30 addresses or TXIDs at once and export results as CSV.' },

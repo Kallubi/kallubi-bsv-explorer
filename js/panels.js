@@ -23,8 +23,8 @@
       walletAllSums: 'Alle Prüfsummen (SHA256SUMS.txt)',
       walletGuide: 'Benutzeranleitung (DE/EN PDF)',
       walletRecovery: 'Alte Wallet wiederherstellen? → Recovery Guide',
-      walletAiHubDesc: 'Lokales Cockpit für deinen eigenen KI-PC — Windows 11, Linux, macOS und Handy-PWA. Universal-Paket als ZIP im GitHub Release v1.0.0.',
-      walletAiHubMeta: 'Universal · Windows 11, Linux, macOS & Handy-PWA · GitHub Release v1.0.0',
+      walletAiHubDesc: 'Lokales Cockpit für deinen eigenen KI-PC — Windows 11, Linux, macOS und Handy-PWA. Universal-Paket als ZIP im GitHub Release v1.2.0.',
+      walletAiHubMeta: 'Universal · Windows 11, Linux, macOS & Handy-PWA · GitHub Release v1.2.0',
       walletAiHubDetails: 'Alle Downloads & Anleitung → AI Hub',
       pbKicker: 'Kallubi Pay Button',
       pbTitle: 'BSV auf jeder Website akzeptieren — mit einer Zeile Code.',
@@ -120,8 +120,8 @@
       walletAllSums: 'All Checksums (SHA256SUMS.txt)',
       walletGuide: 'User Guide (DE/EN PDF)',
       walletRecovery: 'Need to recover an old wallet? → Recovery Guide',
-      walletAiHubDesc: 'Local cockpit for your own AI workstation — Windows 11, Linux, macOS, and Mobile PWA. Universal package as ZIP in the GitHub Release v1.0.0.',
-      walletAiHubMeta: 'Universal · Windows 11, Linux, macOS & Mobile PWA · GitHub Release v1.0.0',
+      walletAiHubDesc: 'Local cockpit for your own AI workstation — Windows 11, Linux, macOS, and Mobile PWA. Universal package as ZIP in the GitHub Release v1.2.0.',
+      walletAiHubMeta: 'Universal · Windows 11, Linux, macOS & Mobile PWA · GitHub Release v1.2.0',
       walletAiHubDetails: 'All downloads & guide → AI Hub',
       pbKicker: 'Kallubi Pay Button',
       pbTitle: 'Accept BSV on any website — one line of code.',
@@ -311,21 +311,21 @@
         '<a class="btn-chip" href="/recovery">' + I.esc(L('walletRecovery')) + '</a>' +
       '</div>' +
       '<div class="p-card" id="walletAiHubDownload">' +
-        '<div class="p-card-top"><strong class="p-card-title">Kallubi AI Hub v1.0.0</strong><span class="p-badge">v1.0.0</span></div>' +
+        '<div class="p-card-top"><strong class="p-card-title">Kallubi AI Hub v1.2.0</strong><span class="p-badge">v1.2.0</span></div>' +
         '<p class="p-meta">' + I.esc(L('walletAiHubDesc')) + '</p>' +
         '<div class="wallet-file-list">' +
           '<div class="wallet-file-row">' +
             '<div class="wallet-file-info">' +
-              '<a class="btn-gold-sm" href="https://github.com/Kallubi/kallubi-ai-hub/releases/download/v1.0.0/kallubi-ai-hub-v1.0.0-universal.zip" rel="noopener" target="_blank">kallubi-ai-hub-v1.0.0-universal.zip</a>' +
+              '<a class="btn-gold-sm" href="https://github.com/Kallubi/kallubi-ai-hub/releases/download/v1.2.0/kallubi-ai-hub-v1.2.0-universal.zip" rel="noopener" target="_blank">kallubi-ai-hub-v1.2.0-universal.zip</a>' +
               '<span class="p-meta">' + I.esc(L('walletAiHubMeta')) + '</span>' +
             '</div>' +
-            '<div class="mono p-sha" title="SHA-256">' + I.esc(L('walletSha')) + ': 458b86f61f297f1b4192b8ee2c7ebdb4f58e4d0b2b73fcc91da1d5eb6549082f</div>' +
+            '<div class="mono p-sha" title="SHA-256">' + I.esc(L('walletSha')) + ': b1c8b4b2f35c634fa56c7e3911538f25c336b56d55e02f592ad502bf7dc7e774</div>' +
           '</div>' +
         '</div>' +
         '<div class="p-links-row">' +
           '<button type="button" class="btn-chip" data-go-panel="aihub">' + I.esc(L('walletAiHubDetails')) + '</button>' +
-          '<a class="btn-chip" href="https://github.com/Kallubi/kallubi-ai-hub/releases/tag/v1.0.0" rel="noopener" target="_blank">GitHub Release v1.0.0</a>' +
-          '<a class="btn-chip" href="https://github.com/Kallubi/kallubi-ai-hub/releases/download/v1.0.0/SHA256SUMS.txt" rel="noopener" target="_blank">SHA256SUMS.txt</a>' +
+          '<a class="btn-chip" href="https://github.com/Kallubi/kallubi-ai-hub/releases/tag/v1.2.0" rel="noopener" target="_blank">GitHub Release v1.2.0</a>' +
+          '<a class="btn-chip" href="https://github.com/Kallubi/kallubi-ai-hub/releases/download/v1.2.0/SHA256SUMS.txt" rel="noopener" target="_blank">SHA256SUMS.txt</a>' +
         '</div>' +
       '</div>';
 
@@ -337,22 +337,22 @@
   /* ==================== 1B. KALLUBI AI HUB ==================== */
   function renderAiHub(root) {
     var de = I.getLang() !== 'en';
-    var zipUrl = 'https://github.com/Kallubi/kallubi-ai-hub/releases/download/v1.0.0/kallubi-ai-hub-v1.0.0-universal.zip';
+    var zipUrl = 'https://github.com/Kallubi/kallubi-ai-hub/releases/download/v1.2.0/kallubi-ai-hub-v1.2.0-universal.zip';
     var repoUrl = 'https://github.com/Kallubi/kallubi-ai-hub';
-    var relUrl = 'https://github.com/Kallubi/kallubi-ai-hub/releases/tag/v1.0.0';
-    var sumsUrl = 'https://github.com/Kallubi/kallubi-ai-hub/releases/download/v1.0.0/SHA256SUMS.txt';
-    var sha = '458b86f61f297f1b4192b8ee2c7ebdb4f58e4d0b2b73fcc91da1d5eb6549082f';
+    var relUrl = 'https://github.com/Kallubi/kallubi-ai-hub/releases/tag/v1.2.0';
+    var sumsUrl = 'https://github.com/Kallubi/kallubi-ai-hub/releases/download/v1.2.0/SHA256SUMS.txt';
+    var sha = 'b1c8b4b2f35c634fa56c7e3911538f25c336b56d55e02f592ad502bf7dc7e774';
 
     var body =
       '<div class="p-grid-2">' +
         '<div class="p-card">' +
-          '<div class="p-card-top"><strong class="p-card-title">' + I.esc(de ? 'Universal-Paket (Windows 11, Linux, macOS & PWA)' : 'Universal Package (Windows 11, Linux, macOS & PWA)') + '</strong><span class="p-badge">v1.0.0</span></div>' +
+          '<div class="p-card-top"><strong class="p-card-title">' + I.esc(de ? 'Universal-Paket (Windows 11, Linux, macOS & PWA)' : 'Universal Package (Windows 11, Linux, macOS & PWA)') + '</strong><span class="p-badge">v1.2.0</span></div>' +
           '<p class="p-meta">' + I.esc(de ? 'Reines Python (Standardbibliothek, keine externen Abhängigkeiten) mit Browser-Cockpit, Live-Hardware-Telemetrie, Service-Launcher, 10 Sprachen und Apache-2.0-Lizenz.' : 'Pure Python (standard library only, zero external dependencies) with browser cockpit, live hardware telemetry, service launcher, 10 languages, and Apache-2.0 license.') + '</p>' +
           '<div class="wallet-file-list">' +
             '<div class="wallet-file-row">' +
               '<div class="wallet-file-info">' +
-                '<a class="btn-gold-sm" href="' + I.esc(zipUrl) + '" rel="noopener" target="_blank">kallubi-ai-hub-v1.0.0-universal.zip</a>' +
-                '<span class="p-meta">' + I.esc(de ? 'Empfohlen · GitHub Release v1.0.0' : 'Recommended · GitHub Release v1.0.0') + '</span>' +
+                '<a class="btn-gold-sm" href="' + I.esc(zipUrl) + '" rel="noopener" target="_blank">kallubi-ai-hub-v1.2.0-universal.zip</a>' +
+                '<span class="p-meta">' + I.esc(de ? 'Empfohlen · GitHub Release v1.2.0' : 'Recommended · GitHub Release v1.2.0') + '</span>' +
               '</div>' +
               '<div class="mono p-sha" title="SHA-256">SHA-256: ' + I.esc(sha) + '</div>' +
             '</div>' +
@@ -372,13 +372,13 @@
         '<a class="btn-gold-sm" href="/downloads/Kallubi-AI-Hub-Anleitung-DE.pdf" rel="noopener" target="_blank">' + I.esc(de ? 'Handbuch Deutsch (PDF)' : 'German Handbook (PDF)') + '</a>' +
         '<a class="btn-gold-sm" href="/downloads/Kallubi-AI-Hub-Guide-EN.pdf" rel="noopener" target="_blank">' + I.esc(de ? 'Handbuch Englisch (PDF)' : 'English Guide (PDF)') + '</a>' +
         '<a class="btn-chip" href="' + I.esc(sumsUrl) + '" rel="noopener" target="_blank">SHA256SUMS.txt</a>' +
-        '<a class="btn-chip" href="' + I.esc(relUrl) + '" rel="noopener" target="_blank">GitHub Release v1.0.0</a>' +
+        '<a class="btn-chip" href="' + I.esc(relUrl) + '" rel="noopener" target="_blank">GitHub Release v1.2.0</a>' +
         '<a class="btn-chip" href="' + I.esc(repoUrl) + '" rel="noopener" target="_blank">GitHub Repository</a>' +
       '</div>';
 
     root.innerHTML = panelShell(
       'aihub',
-      'Kallubi AI Hub v1.0.0 Universal',
+      'Kallubi AI Hub v1.2.0 Universal',
       de ? 'Lokales Cockpit für deinen eigenen KI-PC — Windows 11, Linux, macOS und Handy-PWA inkl. Schritt-für-Schritt-Handbüchern (DE/EN).' : 'Local cockpit for your own AI workstation — Windows 11, Linux, macOS, and Mobile PWA with step-by-step handbooks (DE/EN).',
       body
     );
